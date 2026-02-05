@@ -1,0 +1,31 @@
+1. A Estrutura de Classes (Herança Real)
+Desta vez, use a herança para criar especializações.
+
+Classe Base Personagem: Atributos: nome, vida, ataque.
+
+Subclasse Guerreiro: Tem um atributo extra escudo. Quando ele recebe dano, o escudo absorve parte do impacto antes de tirar vida.
+
+Subclasse Mago: Tem um atributo mana. No ataque, se ele tiver mana, ele dá um "golpe crítico" (dano dobrado) e gasta mana.
+
+2. O Gerenciador de Arquivos (JSON ou CSV Fake)
+Crie uma classe ou conjunto de funções para:
+
+Salvar Heróis: Salvar uma lista de objetos em um arquivo (pode ser herois.txt) no formato: Nome,Classe,Vida,Ataque,Especial.
+
+Carregar Heróis: Ler o arquivo e instanciar os objetos novamente. Dica: Ao ler a linha "Brunão,Guerreiro,500...", seu código deve criar um guerreiro = Guerreiro("Brunão", ...).
+
+3. O Menu Principal
+O programa deve rodar em um loop while True:
+
+Cadastrar Herói: Escolher classe (Guerreiro/Mago), dar nome e atributos. Salvar no arquivo.
+
+Listar Heróis: Ler do arquivo e mostrar quem está pronto para a batalha.
+
+Batalhar: Escolher dois heróis do arquivo e fazê-los lutar (usando a lógica que você já criou).
+
+Sair.
+
+4. O "Tempero" Extra (Lógica de Progressão)
+Quem ganhar a batalha ganha +10 de vida máxima (como um level up).
+
+Você deve atualizar essa informação no arquivo após a luta.
