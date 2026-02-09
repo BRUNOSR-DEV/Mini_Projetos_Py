@@ -1,15 +1,18 @@
 from time import sleep
+import json
 import random
 
 class Personagem:
 
-    def __init__(self:object, nome: str, classe: str, vida: float, ataque: float, precisao: int) -> None:
+    def __init__(self:object, nome: str, classe: str, vida: float, ataque: float, precisao: int, inventario: list) -> None:
+
 
         self.nome = nome
         self.classe = classe
         self.ataque = ataque
         self.__vida = vida
         self.precisao = precisao
+        self.inventario = inventario
 
 
     @property
@@ -41,15 +44,38 @@ class Personagem:
         chance_acerto = random.randint(1,100)
         chance_critico = random.randint(1,100)
 
-        if chance_critico >= 70:
+        if chance_critico >= 60:
             critico = 1.5
         else:
             critico = 1.0
 
+        if self.classe == "guerreiro":
+            print(f"{self.nome} ataca com {self.inventario[0]} critico aumentado")
+            critico += 0.3
+        elif self.classe == "mago":
+            print(f"{self.nome} ataca com {self.inventario[0]} critico aumentado")
+            critico += 0.2
+        if self.classe == "dragao":
+            print(f" {self.nome} ataca com {self.inventario[0]} critico aumentado")
+            critico += 0.5
+
+
+
         if chance_acerto <= self.precisao:
 
             dano_total = self.ataque * critico
-            att_vida =  adversario.vida - dano_total
+
+            if adversario.classe == "guerreiro":
+                print(f'{self.nome} usa {self.inventario[1]}! -100 de dado ')
+                protecao = 100
+            elif adversario.classe == "mago":
+                print(f'{self.nome} usa {self.inventario[1]}! -120 de dado ')
+                protecao = 120
+            elif adversario.classe == "dragao":
+                print(f'{self.nome} usa {self.inventario[1]}! -70 de dado ')
+                protecao = 70
+
+            att_vida =  adversario.vida - (dano_total - protecao)
             adversario.vida = att_vida
 
             print(f'O {self.nome}-({self.classe}) ✅Acertou! 🔥Critico: {critico} Dano total: {dano_total}')
@@ -58,8 +84,6 @@ class Personagem:
             print(f' O{self.nome}-({self.classe}) Errou!💨 ')
 
         
-
-
 
 
 guerreiro = Personagem('Brunão', 1500, 259)

@@ -1,0 +1,23 @@
+[
+    {
+        "classe": "guerreiro",
+        "vida": 1500.0,
+        "ataque": 250.0,
+        "precisao": 70,
+        "inventario": ["espada de Fogo", "escudo de ferro"]
+    },
+    {
+        "classe": "mago",
+        "vida": 1100,
+        "ataque": 283.30,
+        "precisao": 80,
+        "inventario": ["cajado", "aura magica"]
+    },
+    {
+        "classe": "dragao",
+        "vida": 2500,
+        "ataque": 360.89,
+        "precisao": 50,
+        "inventario": ["fogo", "escamas"]
+    }
+]
