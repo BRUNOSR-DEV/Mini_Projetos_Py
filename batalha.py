@@ -35,6 +35,10 @@ class Personagem:
     def vida(self, valor):
         self.__vida = max(0, valor)
 
+    @nome.setter
+    def nome(self):
+        return ""
+
 
     def esta_vivo(self):
             return self.__vida > 0
@@ -84,11 +88,28 @@ class Personagem:
             print(f' O{self.nome}-({self.classe}) Errou!💨 ')
 
         
+print("---------- Menu de Batalha -------------")
+
+print('Escolha seu pernagem: ')
+
+with open('personagens.json', 'r', encoding='utf-8') as arq:
+    dados = json.load(arq)
 
 
-guerreiro = Personagem('Brunão', 1500, 259)
-mago = Personagem('Merlim', 1800, 286)
+for i, v in enumerate(dados):
+    print(f"{i+1}° - Classe: {v.get('classe')}")
 
+escolha = int(input("Digite o n° da classe desejada: "))
+nome_pers = input("Digite o nome do pernogem: ")
+
+
+for i, v in enumerate(dados):
+    if escolha == (i+1): 
+        personagem_escolhido = Personagem(nome=nome_pers, classe= v.get("classe"), vida= v.get("vida"), ataque= v.get("ataque"), precisao= v.get("precisao"), inventario= v.get("inventario"))
+    else:
+        print("Opção invalida!") 
+
+"""
 cont = 1
 while True:
 
@@ -134,5 +155,5 @@ def hall_fama():
     arq.close()
 
 
-hall_fama()
+hall_fama()"""
 
