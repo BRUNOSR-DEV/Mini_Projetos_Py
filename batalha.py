@@ -1,159 +1,130 @@
 from time import sleep
-import json
 import random
+import json
 
 class Personagem:
-
-    def __init__(self:object, nome: str, classe: str, vida: float, ataque: float, precisao: int, inventario: list) -> None:
-
-
-        self.nome = nome
+    def __init__(self, nome: str, classe: str, vida: float, ataque: float, precisao: int, inventario: list) -> None:
+        self._nome = nome
         self.classe = classe
-        self.ataque = ataque
-        self.__vida = vida
-        self.precisao = precisao
+        self._ataque = ataque
+        self._vida = vida
+        self._precisao = precisao
         self.inventario = inventario
 
-
     @property
-    def nome(self):
-        return self._nome
+    def nome(self): return self._nome
     
     @property
-    def ataque(self):
-        return self._ataque
+    def ataque(self): return self._ataque
     
     @property
-    def precisao(self):
-        return self._precisao
-    
-    @property
-    def vida(self):
-        return self._vida
+    def vida(self): return self._vida
     
     @vida.setter
     def vida(self, valor):
-        self.__vida = max(0, valor)
-
-    @nome.setter
-    def nome(self):
-        return ""
-
+        # Garante que a vida não fique negativa
+        self._vida = max(0, valor)
 
     def esta_vivo(self):
-            return self.__vida > 0
+        return self._vida > 0
 
-    def atacar_adversario(self: object, adversario: object):
-        """Ataca o adversario (personagem) e atualiza a quantidade de vida"""
-        chance_acerto = random.randint(1,100)
-        chance_critico = random.randint(1,100)
+    def atacar_adversario(self, adversario):
+        sleep(1)
+        print(f"\n--- Turno de {self.nome} ---")
+        chance_acerto = random.randint(1, 100)
+        chance_critico = random.randint(1, 100)
+        
+        # Bônus de Crítico base
+        critico = 1.5 if chance_critico >= 70 else 1.0
 
-        if chance_critico >= 60:
-            critico = 1.5
-        else:
-            critico = 1.0
-
+        # Bônus por classe (Usando os itens do inventário no texto)
+        arma = self.inventario[0] if self.inventario else "Mãos Nuas"
+        
         if self.classe == "guerreiro":
-            print(f"{self.nome} ataca com {self.inventario[0]} critico aumentado")
             critico += 0.3
         elif self.classe == "mago":
-            print(f"{self.nome} ataca com {self.inventario[0]} critico aumentado")
             critico += 0.2
-        if self.classe == "dragao":
-            print(f" {self.nome} ataca com {self.inventario[0]} critico aumentado")
+        elif self.classe == "dragao":
             critico += 0.5
 
+        if chance_acerto <= self._precisao:
+            dano_total = self._ataque * critico
+            
+            # Lógica de Proteção do Adversário
+            protecao = 0
+            if adversario.classe == "guerreiro": protecao = 100
+            elif adversario.classe == "mago": protecao = 120
+            elif adversario.classe == "dragao": protecao = 70
 
+            dano_final = max(0, dano_total - protecao)
+            adversario.vida -= dano_final
 
-        if chance_acerto <= self.precisao:
-
-            dano_total = self.ataque * critico
-
-            if adversario.classe == "guerreiro":
-                print(f'{self.nome} usa {self.inventario[1]}! -100 de dado ')
-                protecao = 100
-            elif adversario.classe == "mago":
-                print(f'{self.nome} usa {self.inventario[1]}! -120 de dado ')
-                protecao = 120
-            elif adversario.classe == "dragao":
-                print(f'{self.nome} usa {self.inventario[1]}! -70 de dado ')
-                protecao = 70
-
-            att_vida =  adversario.vida - (dano_total - protecao)
-            adversario.vida = att_vida
-
-            print(f'O {self.nome}-({self.classe}) ✅Acertou! 🔥Critico: {critico} Dano total: {dano_total}')
-        
+            tipo_hit = "🔥 CRÍTICO!" if critico > 1.5 else "✅ Acerto"
+            print(f"{self.nome} usou {arma}! {tipo_hit}")
+            print(f"Dano: {dano_final:.1f} | Vida de {adversario.nome}: {adversario.vida:.1f}")
         else:
-            print(f' O{self.nome}-({self.classe}) Errou!💨 ')
+            print(f"💨 {self.nome} tentou usar {arma}, mas ERROU!")
 
-        
-print("---------- Menu de Batalha -------------")
+# --- Inicialização dos Dados ---
+try:
+    with open('personagens.json', 'r', encoding='utf-8') as arq:
+        dados = json.load(arq)
+except FileNotFoundError:
+    print("Erro: Crie o arquivo 'personagens.json' primeiro!")
+    dados = []
 
-print('Escolha seu pernagem: ')
+if dados:
+    print("========== ARENA RPG ==========")
+    #lista os personagens do arq json
+    for i, v in enumerate(dados):
+        print(f"{i+1}º - {v['classe'].capitalize()} (Vida: {v['vida']} | Atk: {v['ataque']})")
 
-with open('personagens.json', 'r', encoding='utf-8') as arq:
-    dados = json.load(arq)
-
-
-for i, v in enumerate(dados):
-    print(f"{i+1}° - Classe: {v.get('classe')}")
-
-escolha = int(input("Digite o n° da classe desejada: "))
-nome_pers = input("Digite o nome do pernogem: ")
-
-
-for i, v in enumerate(dados):
-    if escolha == (i+1): 
-        personagem_escolhido = Personagem(nome=nome_pers, classe= v.get("classe"), vida= v.get("vida"), ataque= v.get("ataque"), precisao= v.get("precisao"), inventario= v.get("inventario"))
-    else:
-        print("Opção invalida!") 
-
-"""
-cont = 1
-while True:
-
-    print(f'------- Round {cont} --------')
-
-    if cont % 2 == 0:
-        guerreiro.atacar_adversario(mago)
-        print(f'Guerreiro ataca mago!')
-
-        if mago.esta_vivo():
-            print(f'Mago: vida - {mago.vida}')
-        else:
-            print('Mago morreu! Guerreiro é o vencedor!')
-            break
-    else:
-        mago.atacar_adversario(guerreiro)
-
-        print(f'Mago ataca guerreiro!')
-
-        if guerreiro.esta_vivo():
-            print(f'Guerreiro: vida - {guerreiro.vida}')
-        else:
-            print('Guerreiro morreu! Mago é o vencedor!')
-            break
+    # Escolha do Jogador
+    escolha = int(input("\nEscolha o n° da sua classe: ")) - 1
+    nome_player = input("Dê um nome ao seu herói: ")
     
-    cont += 1
+    status_p = dados[escolha]
+    jogador = Personagem(nome_player, status_p['classe'], status_p['vida'], status_p['ataque'], status_p['precisao'], status_p['inventario'])
 
-winner_name =  input("Qual o nome do vencedor ?")
-rounds = int(input('Quantos rouds deu a batalha [N°]'))
+    # Escolha do Inimigo (Aleatório)
+    status_i = random.choice(dados)
+    inimigos_nome = ["Dark Lord", "Luiz Mamador", "João Sem Braço"]
+    esc_ini = random.choice(inimigos_nome)
+    inimigo = Personagem(esc_ini, status_i['classe'], status_i['vida'], status_i['ataque'], status_i['precisao'], status_i['inventario'])
 
-with open('historico_batalhas.txt', 'a') as arq:
-    
-    arq.write(f'\n\nGanhador - {winner_name}\nBatalha com {rounds} Rounds')
+    print(f"\n⚔️  BATALHA INICIADA: {jogador.nome} vs {inimigo.nome} ({inimigo.classe}) ⚔️")
+    print("-" * 40)
 
-arq.close()
+    # --- LOOP DE BATALHA ---
+    turno = 1
+    while jogador.esta_vivo() and inimigo.esta_vivo():
+        print(f"\n>>> RODADA {turno} <<<")
+        
+        # Jogador ataca
+        jogador.atacar_adversario(inimigo)
+        
+        # Verifica se o inimigo morreu antes de revidar
+        if inimigo.esta_vivo():
+            inimigo.atacar_adversario(jogador)
+        
+        turno += 1
 
-def hall_fama():
+    # --- FIM DA BATALHA ---
+    print("\n" + "="*40)
+    if jogador.esta_vivo():
+        print(f"🏆 VITÓRIA! {jogador.nome} derrotou o mal!")
 
-    with open('historico_batalhas.txt', 'r', encoding='utf-8') as arq:
-        for i in arq:
-            print(f'{i.strip()}')
+        with open('historico_batalhas.txt', 'a') as arq:
+            arq.write(f'\n\nGanhador: Player - {jogador.nome}\nClasse - {jogador.classe} \nBatalha com {turno} Rounds')
 
-    arq.close()
+    else:
+        print(f"💀 DERROTA... {inimigo.nome} ganhou.")
+
+        with open('historico_batalhas.txt', 'a') as arq:
+            arq.write(f'\n\nGanhador: Maquina - {inimigo.nome}\nClasse - {jogador.classe}\nBatalha com {turno} Rounds')
+
+    print("="*40)
 
 
-hall_fama()"""
+
 

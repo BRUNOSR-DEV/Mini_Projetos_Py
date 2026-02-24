@@ -1,19 +1,10 @@
 Hall da fama:
 
-Ganhador - mago
-Batalha com 14 Rounds
 
-Ganhador - guerreiro
-Batalha com 11 Rounds
 
-Ganhador - Mago
-Batalha com 11 Rounds
+Ganhador - Joao
+Batalha com 7 Rounds
 
-Ganhador - Brunão
-Batalha com 15 Rounds
-
-Ganhador - Luiz Mongo
-Batalha com 15 Rounds
-
-Ganhador - João Mato
-Batalha com 20 Rounds
+Ganhador: Maquina - João Sem Braço
+Classe - dragao
+Batalha com 8 Rounds
